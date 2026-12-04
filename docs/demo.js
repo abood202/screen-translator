@@ -118,17 +118,13 @@
   // ======================================================== نافذة الإعدادات
   var hub = $("hub"), otherKey = "";
   var OTHER = {
-    "o-history": ["كل ما ترجمته محفوظ هنا: ابحث فيه، وانسخه، واستمع إليه، وميّز ما يهمك بنجمة.", "Everything you translated: search it, copy it, listen to it, and star what matters."],
-    "o-games": ["احفظ منطقة الترجمة لكل لعبة أو برنامج، وارجع إليها بضغطة.", "Save the translation area for each game or app, and come back to it in one click."],
-    "o-dict": ["كلمات تختار ترجمتها بنفسك، ونطق خاص للأسماء في الدبلجة.", "Words you translate your own way, and custom pronunciation for names in dubbing."],
-    "o-guide": ["شرح كل أداة وكل إعداد، مع البحث.", "How every tool and setting works, with search."],
-    "o-general": ["اللغتان، وأين تظهر الترجمة (فوق النص، أو في شريط، أو الاثنان)، والبقاء فوق كل النوافذ.", "Your two languages, where the translation shows (over the text, in a bar, or both), and staying on top."],
-    "o-trans": ["خدمات الترجمة وترتيبها، والترجمة بلا إنترنت، وما يُرسل إلى الإنترنت.", "Translation services and their order, offline translation, and what goes online."],
-    "o-read": ["قارئ النص (ويندوز أو Tesseract) ودقته، وتجاهل النص الذي لم يتغير.", "The text reader (Windows or Tesseract), its accuracy, and skipping unchanged text."],
-    "o-look": ["فاتح أو داكن أو حسب ويندوز، وشكل شريط الترجمة، ووضع التعلم.", "Light, dark or follow Windows, the subtitle bar’s look, and learning mode."],
-    "o-addons": ["لغات القراءة، ونماذج فهم الكلام، والأصوات والترجمة بلا إنترنت: نزّل ما تحتاجه فقط.", "Reading languages, speech models, voices and offline translation: download only what you need."],
-    "o-sys": ["التشغيل مع ويندوز، والتحديثات، والسجل، وإعادة الضبط.", "Start with Windows, updates, the log, and reset."],
-    "o-support": ["أرسل مشكلة أو فكرة، وطرق دعم البرنامج.", "Send a problem or an idea, and ways to support the app."]
+    "o-screen": ["تحديد منطقة وترجمتها، والترجمة المباشرة، وقارئ النص ودقته، وخدمات الترجمة وترتيبها.", "Select an area and translate it, live translation, the text reader and its accuracy, and translation services."],
+    "o-look": ["أين تظهر الترجمة (فوق النص، أو في شريط، أو الاثنان)، وحجم الخط والألوان، وفاتح أو داكن، ووضع التعلم.", "Where the translation shows (over the text, in a bar, or both), font size and colours, light or dark, and learning mode."],
+    "o-library": ["القاموس الخاص ونطق الأسماء، ومناطق كل لعبة أو برنامج، وسجل كل ما ترجمته مع البحث والنجمة.", "Your personal dictionary and name pronunciation, saved areas per game or app, and a searchable history of everything you translated."],
+    "o-downloads": ["لغات القراءة، ونماذج فهم الكلام، والأصوات والترجمة بلا إنترنت: كل شيء يعمل بعد التثبيت، ونزّل ما تريده فقط.", "Reading languages, speech models, voices and offline translation: everything works after install, download only what you want."],
+    "o-keys": ["مفاتيحك المجانية أو المدفوعة لـ Gemini وGroq وElevenLabs وGoogle Cloud وغيرها: أصوات وترجمة وفهم كلام أقوى، بأكثر من مفتاح لكل خدمة وانتقال تلقائي إلى التالي.", "Your own free or paid keys for Gemini, Groq, ElevenLabs, Google Cloud and more: stronger voices, translation and speech recognition, several keys per service with automatic switching."],
+    "o-app": ["المظهر، والتشغيل مع ويندوز، والتحديثات، والدليل بالبحث، وإعادة الضبط.", "Appearance, start with Windows, updates, the searchable guide, and reset."],
+    "o-contact": ["أرسل مشكلة أو فكرة أو شكرًا، وطرق دعم البرنامج.", "Send a problem, an idea or thanks, and ways to support the app."]
   };
   function showOther(key) {
     var item = hub.querySelector('[data-go="' + key + '"] span');
@@ -270,6 +266,31 @@
   }
   fitBox($("mw"), 660, 0.6);
   fitBox($("hub"), 1040, 0.62);
+
+  // ----- — و ✕: تُطوى النافذة إلى الفقاعة العائمة، ونقرة الفقاعة تعيدها -----
+  function bubble(app) {
+    var box = app.parentNode, b = document.createElement("button");
+    b.type = "button"; b.className = "bubble";
+    b.innerHTML = '<span class="orb"><img src="icon.png" alt=""></span><span class="cap"></span>';
+    box.appendChild(b);
+    function cap() { b.querySelector(".cap").textContent = L("انقر الفقاعة لإرجاع النافذة", "Click the bubble to bring the window back"); }
+    function fold() {
+      if (app.id === "mw") { typing++; stopLive(); stopAudio(); }
+      cap(); box.classList.add("folded"); b.focus({ preventScroll: true });
+    }
+    b.onclick = function () { box.classList.remove("folded"); var f = app.querySelector(".c-min"); if (f) f.focus({ preventScroll: true }); };
+    all(".c-min, .c-x", app).forEach(function (x) { x.onclick = fold; });
+    new MutationObserver(cap).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    return fold;
+  }
+  var foldMain = bubble($("mw"));
+  bubble($("hub"));
+  $("mw-min").onclick = foldMain;
+  all(".ctl [data-en-label]").forEach(function (x) {
+    var ar = x.getAttribute("aria-label");
+    new MutationObserver(function () { x.setAttribute("aria-label", en() ? x.getAttribute("data-en-label") : ar); })
+      .observe(root, { attributes: true, attributeFilter: ["lang"] });
+  });
 
   applyLang();
 })();

@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://abood202.github.io/screen-translator/shots/home-ar-dark.webp">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="demo.css?v=7">
+<link rel="stylesheet" href="demo.css?v=8">
 <script>
   // قبل الرسم: اللغة والمظهر المحفوظان، فلا تومض الصفحة بالمظهر الخطأ
   (function () {
@@ -202,6 +202,23 @@
           color: var(--muted); font-size: 15px; }
   .safe b { color: var(--fg); }
   .safe ul { margin: 6px 0 0; padding-inline-start: 20px; }
+  /* بطاقات الدعم: رأس بلون الخدمة وشعارها */
+  .donate .card.pay { position: relative; overflow: hidden; padding: 0; border-color: color-mix(in srgb, var(--b) 35%, var(--border));
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .donate .card.pay:hover { transform: translateY(-3px); border-color: var(--b); box-shadow: 0 14px 34px color-mix(in srgb, var(--b) 28%, transparent); }
+  .pay-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px; color: #fff;
+    background: linear-gradient(135deg, var(--b), var(--b2)); position: relative; }
+  .pay-head::after { content: ""; position: absolute; inset-inline-end: -30px; top: -40px; width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,.10); }
+  .pay-logo { width: 52px; height: 52px; border-radius: 14px; background: #fff; display: grid; place-items: center; flex: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 1; }
+  .pay-logo svg { width: 34px; height: 34px; }
+  .pay-head h3 { margin: 0; font-size: 20px; line-height: 1.2; position: relative; z-index: 1; }
+  .pay-head small { display: block; font-size: 13px; opacity: .9; font-weight: 500; margin-top: 3px; }
+  .pay-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 20px; flex: 1; }
+  .pay-body p { margin: 0; }
+  .donate .card.pay .btn.primary { background: var(--b); border-color: var(--b); color: #fff; }
+  .donate .card.pay .btn.primary:hover { filter: brightness(1.1); }
   @media (max-width: 900px) { .donate { grid-template-columns: 1fr; } }
   .cta { text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 48px 20px;
          background-image: radial-gradient(closest-side, var(--hero-glow), transparent); }
@@ -275,8 +292,7 @@
         </a>
       </div>
       <div class="meta">
-        <span class="ar">ويندوز 10 و11</span><span class="en">Windows 10 & 11</span>
-        <span class="ar">64 بت — لا يعمل على ويندوز 7 أو 8</span><span class="en">64-bit — does not run on Windows 7 or 8</span>
+        <span class="ar">ويندوز 10 و11 (64 بت)</span><span class="en">Windows 10 & 11 (64-bit)</span>
         <span class="ar">بلا صلاحيات مسؤول</span><span class="en">No admin rights</span>
         <span class="ver" hidden></span>
       </div>
@@ -341,13 +357,16 @@
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></symbol>
     <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
   </defs>
 </svg>
 
 <div class="app win" id="mw" aria-label="نسخة تفاعلية من نافذة البرنامج">
   <div class="a-title"><img src="icon.png" alt=""><span data-en="Screen Translator">مترجم الشاشة</span>
-    <div class="ctl" aria-hidden="true"><span>—</span><span>☐</span><span>✕</span></div></div>
+    <div class="ctl"><button class="c-min" type="button" aria-label="تصغير إلى الفقاعة" data-en-label="Minimize to the bubble">—</button><span aria-hidden="true">☐</span><button class="c-x" type="button" aria-label="إغلاق إلى الفقاعة" data-en-label="Close to the bubble">✕</button></div></div>
   <div class="mw-body">
     <div class="mw-row">
       <button class="a-btn pri" id="mw-sel" type="button"><svg><use href="#i-sel"/></svg><span data-en="Select area">تحديد منطقة</span></button>
@@ -394,8 +413,8 @@
       <div class="card">
         <div class="ico" style="color:var(--c-blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 12h6M12 9v6"/></svg></div>
         <h3 class="ar">ترجمة الشاشة</h3><h3 class="en">Screen translation</h3>
-        <p class="ar">اضغط <kbd>Ctrl+Alt+T</kbd> وحدد أي نص، فتظهر الترجمة فوقه في مكانه أو في شريط أسفل الشاشة.</p>
-        <p class="en">Press <kbd>Ctrl+Alt+T</kbd> and select any text; the translation appears over it or in a bar at the bottom.</p>
+        <p class="ar">حدد أي نص على شاشتك، فتظهر الترجمة فوقه في مكانه أو في شريط أسفل الشاشة.</p>
+        <p class="en">Select any text on your screen; the translation appears over it or in a bar at the bottom.</p>
       </div>
       <div class="card">
         <div class="ico" style="color:var(--c-red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></div>
@@ -437,27 +456,23 @@
     <p class="sub en">An interactive copy of the app’s windows: press the buttons and move between sections.</p>
 <div class="app hub" id="hub" aria-label="نسخة تفاعلية من نافذة الإعدادات">
   <div class="a-title"><img src="icon.png" alt=""><span data-en="Settings">الإعدادات</span>
-    <div class="ctl" aria-hidden="true"><span>—</span><span>☐</span><span>✕</span></div></div>
+    <div class="ctl"><button class="c-min" type="button" aria-label="تصغير إلى الفقاعة" data-en-label="Minimize to the bubble">—</button><span aria-hidden="true">☐</span><button class="c-x" type="button" aria-label="إغلاق إلى الفقاعة" data-en-label="Close to the bubble">✕</button></div></div>
   <div class="hub-body">
     <nav class="hub-nav" aria-label="أقسام البرنامج">
       <div class="hub-brand"><svg class="w"><use href="#i-wave"/></svg><span class="nm" data-en="Screen Translator">مترجم الشاشة</span>
         <button class="menu" id="hub-menu" type="button" aria-label="طيّ القائمة"><svg><use href="#i-menu"/></svg></button></div>
       <button class="it" data-go="home" aria-current="page"><svg><use href="#i-home"/></svg><span data-en="Home">الرئيسية</span></button>
-      <div class="grp" data-en="Tools">الأدوات</div>
+      <div class="sep"></div>
+      <button class="it" data-go="o-screen"><svg><use href="#i-sel"/></svg><span data-en="Screen translation">ترجمة الشاشة</span></button>
+      <button class="it" data-go="audio"><svg><use href="#i-spk"/></svg><span data-en="Audio &amp; dubbing">الصوت والدبلجة</span></button>
       <button class="it" data-go="media"><svg><use href="#i-film"/></svg><span data-en="Translate &amp; dub a file">ترجمة ودبلجة ملف</span></button>
-      <button class="it" data-go="o-history"><svg><use href="#i-clock"/></svg><span data-en="Translation history">سجل الترجمات</span></button>
-      <button class="it" data-go="o-games"><svg><use href="#i-pin"/></svg><span data-en="Games &amp; areas">الألعاب والمناطق</span></button>
-      <button class="it" data-go="o-dict"><svg><use href="#i-book"/></svg><span data-en="Personal dictionary">القاموس الخاص</span></button>
-      <button class="it" data-go="o-guide"><svg><use href="#i-info"/></svg><span data-en="Guide">الدليل</span></button>
-      <div class="grp" data-en="Settings">الإعدادات</div>
-      <button class="it" data-go="o-general"><svg><use href="#i-gear"/></svg><span data-en="General">عام</span></button>
-      <button class="it" data-go="o-trans"><svg><use href="#i-tr"/></svg><span data-en="Translation">الترجمة</span></button>
-      <button class="it" data-go="o-read"><svg><use href="#i-sel"/></svg><span data-en="Reading">القراءة</span></button>
-      <button class="it" data-go="o-look"><svg><use href="#i-pal"/></svg><span data-en="Appearance">المظهر</span></button>
-      <button class="it" data-go="audio"><svg><use href="#i-wave"/></svg><span data-en="Audio &amp; dubbing">الصوت والدبلجة</span></button>
-      <button class="it" data-go="o-addons"><svg><use href="#i-globe"/></svg><span data-en="Languages &amp; add-ons">اللغات والإضافات</span></button>
-      <button class="it" data-go="o-sys"><svg><use href="#i-mon"/></svg><span data-en="System">النظام</span></button>
-      <button class="it" data-go="o-support"><svg><use href="#i-star"/></svg><span data-en="Support &amp; contact">الدعم والتواصل</span></button>
+      <button class="it" data-go="o-look"><svg><use href="#i-text"/></svg><span data-en="Translation look">شكل الترجمة</span></button>
+      <button class="it" data-go="o-library"><svg><use href="#i-book"/></svg><span data-en="Dictionary, areas &amp; history">القاموس والمناطق والسجل</span></button>
+      <div class="sep"></div>
+      <button class="it" data-go="o-downloads"><svg><use href="#i-dl"/></svg><span data-en="Languages &amp; downloads">اللغات والتنزيلات</span></button>
+      <button class="it" data-go="o-keys"><svg><use href="#i-key"/></svg><span data-en="Service keys">مفاتيح الخدمات</span></button>
+      <button class="it" data-go="o-app"><svg><use href="#i-gear"/></svg><span data-en="App &amp; help">البرنامج والمساعدة</span></button>
+      <button class="it" data-go="o-contact"><svg><use href="#i-heart"/></svg><span data-en="Support &amp; contact">الدعم والتواصل</span></button>
     </nav>
 
     <div class="hub-main">
@@ -515,8 +530,12 @@
             <div class="ctrl"><select class="a-sel"><option data-en="Auto">تلقائي</option><option data-en="English">الإنجليزية</option><option data-en="Japanese">اليابانية</option></select></div></div>
           <div class="a-row"><div class="txt"><b data-en="Translate to">الترجمة إلى</b></div>
             <div class="ctrl"><select class="a-sel"><option data-en="Arabic">العربية</option><option data-en="English">الإنجليزية</option><option data-en="French">الفرنسية</option></select></div></div>
+          <div class="a-row"><div class="txt"><b data-en="Voice type">نوع الصوت</b><small data-en="The same choice as in settings">الاختيار نفسه الذي في الإعدادات</small></div>
+            <div class="ctrl"><select class="a-sel"><option data-en="Natural (free)">طبيعي (مجاني)</option><option>ElevenLabs</option><option>Gemini</option><option>Google Cloud</option><option>Groq</option><option data-en="Offline">بلا إنترنت</option><option data-en="Windows">ويندوز</option></select></div></div>
           <div class="a-row"><div class="txt"><b data-en="Dubbing voice">صوت الدبلجة</b></div>
             <div class="ctrl"><div class="a-seg"><button aria-pressed="true" data-en="Female">نسائي</button><button aria-pressed="false" data-en="Male">رجالي</button></div></div></div>
+          <div class="a-row"><div class="txt"><b data-en="Follow the original's emotion">تتبّع مشاعر الأصل</b><small data-en="Turn it off for a steady natural voice">أطفئه لصوت هادئ ثابت</small></div>
+            <div class="ctrl"><button class="a-tog" role="switch" aria-checked="true" aria-label="تتبّع مشاعر الأصل"></button></div></div>
           <div class="a-row"><div class="txt"><b data-en="Voice pitch">نبرة الصوت</b></div>
             <div class="ctrl"><div class="a-seg"><button aria-pressed="false" data-en="Deeper">أعمق</button><button aria-pressed="false" data-en="A bit deeper">أعمق قليلًا</button><button aria-pressed="true" data-en="Normal">عادية</button><button aria-pressed="false" data-en="Higher">أحدّ</button></div>
               <button class="a-pill soft speak" type="button"><svg><use href="#i-play"/></svg><span data-en="Listen">استمع</span></button></div></div>
@@ -549,7 +568,7 @@
         <h4 data-en="Dubbing &amp; speech voice">صوت الدبلجة والنطق</h4>
         <div class="a-card">
           <div class="a-row"><span class="tile" style="color:var(--a-accent)"><svg><use href="#i-spk"/></svg></span><div class="txt"><b data-en="Voice type">نوع الصوت</b></div>
-            <div class="ctrl"><div class="a-seg"><button aria-pressed="true" data-en="Natural">طبيعي</button><button aria-pressed="false" data-en="Offline">بلا إنترنت</button><button aria-pressed="false" data-en="Windows">ويندوز</button></div></div></div>
+            <div class="ctrl"><select class="a-sel"><option data-en="Natural (free)">طبيعي (مجاني)</option><option>ElevenLabs</option><option>Gemini</option><option>Google Cloud</option><option>Groq</option><option data-en="Offline">بلا إنترنت</option><option data-en="Windows">ويندوز</option></select></div></div>
           <div class="a-row"><span class="tile" style="color:var(--a-accent)"><svg><use href="#i-spk"/></svg></span><div class="txt"><b data-en="Dubbing voice">صوت الدبلجة</b></div>
             <div class="ctrl"><div class="a-seg"><button aria-pressed="true" data-en="Female">نسائي</button><button aria-pressed="false" data-en="Male">رجالي</button></div>
               <button class="a-pill soft speak" type="button"><svg><use href="#i-play"/></svg><span data-en="Listen">استمع</span></button></div></div>
@@ -571,11 +590,10 @@
   <section id="start">
     <p class="eyebrow ar">البداية</p><p class="eyebrow en">Getting started</p>
     <h2 class="ar">جاهز في دقيقة</h2><h2 class="en">Ready in a minute</h2>
-    <p class="sub ar">لا يحتاج بايثون ولا أي برنامج آخر.</p><p class="sub en">No Python or anything else to install.</p>
     <ol class="steps">
       <li><b class="ar">نزّل وثبّت</b><b class="en">Download & install</b>
-        <span class="d ar">شغّل المثبّت. لا يطلب صلاحيات المسؤول، أو استخدم النسخة المحمولة من أي مجلد.</span>
-        <span class="d en">Run the installer, no admin rights needed. Or use the portable version from any folder.</span></li>
+        <span class="d ar">شغّل المثبّت، أو استخدم النسخة المحمولة من أي مجلد.</span>
+        <span class="d en">Run the installer, or use the portable version from any folder.</span></li>
       <li><b class="ar">حدد نصًا</b><b class="en">Select text</b>
         <span class="d ar">اضغط <kbd>Ctrl+Alt+T</kbd> واسحب حول أي نص، أو <kbd>Ctrl+Alt+L</kbd> للترجمة المباشرة.</span>
         <span class="d en">Press <kbd>Ctrl+Alt+T</kbd> and drag around any text, or <kbd>Ctrl+Alt+L</kbd> for live mode.</span></li>
@@ -592,9 +610,7 @@
     <p class="sub en">The app adapts to your PC: on weaker machines it automatically picks lighter speech models.</p>
     <table class="req">
       <tr><th class="ar">النظام</th><th class="en">System</th>
-          <td><span class="ar">ويندوز 10 أو 11، نسخة 64 بت</span><span class="en">Windows 10 or 11, 64-bit</span></td></tr>
-      <tr><th class="ar">ويندوز 7 و8</th><th class="en">Windows 7 & 8</th>
-          <td class="no"><span class="ar">غير مدعومين: الأدوات التي بُني عليها البرنامج لم تعد تعمل عليهما</span><span class="en">Not supported: the tools the app is built on no longer run on them</span></td></tr>
+          <td><span class="ar">ويندوز 10 أو 11، نسخة 64 بت (لا يعمل على 7 أو 8)</span><span class="en">Windows 10 or 11, 64-bit (not 7 or 8)</span></td></tr>
       <tr><th class="ar">المساحة</th><th class="en">Disk</th>
           <td><span class="ar">نحو 450 MB، وما تختار تنزيله لاحقًا من لغات ونماذج بلا إنترنت</span><span class="en">About 450 MB, plus any offline languages and models you choose to download</span></td></tr>
       <tr><th class="ar">الإنترنت</th><th class="en">Internet</th>
@@ -633,37 +649,46 @@
   <section id="donate">
     <p class="eyebrow ar">ادعم البرنامج</p><p class="eyebrow en">Support the app</p>
     <h2 class="ar">إن أفادك، ادعمه ولو بالقليل</h2><h2 class="en">If it helps you, support it, even a little</h2>
-    <p class="sub ar">البرنامج مجاني بلا إعلانات، ويعمل عليه شخص واحد. دعمك يُبقيه مستمرًا.</p>
-    <p class="sub en">The app is free with no ads, made by one person. Your support keeps it going.</p>
+    <p class="sub ar">يعمل عليه شخص واحد، ودعمك يُبقيه مستمرًا.</p>
+    <p class="sub en">Made by one person; your support keeps it going.</p>
     <div class="donate">
-      <div class="card">
-        <h3>PayPal</h3>
-        <p class="ar">بالبطاقة البنكية أو حساب PayPal، من أي دولة.</p><p class="en">By card or PayPal account, from any country.</p>
-        <div class="acts"><a class="btn primary" href="https://paypal.me/abood386" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
-          <span class="ar">ادعم عبر PayPal</span><span class="en">Support via PayPal</span></a></div>
-      </div>
-      <div class="card">
-        <h3 class="ar">فودافون كاش</h3><h3 class="en">Vodafone Cash</h3>
-        <p class="ar">من داخل مصر: يفتح تطبيق «أنا فودافون» على التحويل مباشرة. ومن الكمبيوتر امسح الرمز بهاتفك.</p>
-        <p class="en">From Egypt: opens the Ana Vodafone app straight to the transfer. On a computer, scan the code with your phone.</p>
-        <div class="acts">
-          <a class="btn primary" href="https://vf.eg/vfcash?id=mt&amp;qrId=CfrPyw" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
-            <span class="ar">حوّل بفودافون كاش</span><span class="en">Send with Vodafone Cash</span></a>
-          <button class="btn ghost" type="button" id="qr-btn" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
-            <span class="ar">رمز QR</span><span class="en">QR code</span></button>
+      <div class="card pay" style="--b:#0070e0;--b2:#003087">
+        <div class="pay-head"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.2 21.5H3.6L6.4 3h6.1c3.6 0 5.6 1.9 5 5.3-.6 3.7-3.2 5.6-6.6 5.6H8.7z"/><path fill="#0070e0" d="M9.6 22h-3l.4-2.7 1.4-8.6h3c3 0 5.4-1.6 6-4.9.9 1.1 1.2 2.6.9 4.4-.6 3.6-3.1 5.5-6.4 5.5h-1.2z"/></svg></span>
+          <h3><span class="ar">PayPal</span><span class="en">PayPal</span><small class="ar">من أي دولة</small><small class="en">From any country</small></h3></div>
+        <div class="pay-body">
+          <p class="ar">بالبطاقة البنكية أو حساب PayPal.</p><p class="en">By card or PayPal account.</p>
+          <div class="acts"><a class="btn primary" href="https://paypal.me/abood386" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+            <span class="ar">ادعم عبر PayPal</span><span class="en">Support via PayPal</span></a></div>
         </div>
-        <img class="qr" id="qr-img" src="vfcash-qr.webp" alt="رمز تحويل فودافون كاش" width="400" height="420" hidden>
       </div>
-      <div class="card">
-        <h3>Bybit</h3>
-        <p class="ar">لمستخدمي Bybit: تحويل فوري بلا رسوم عبر Bybit Pay. انسخ المعرّف (UID) والصقه في التحويل.</p>
-        <p class="en">For Bybit users: instant, fee-free via Bybit Pay. Copy the UID and paste it in the transfer.</p>
-        <div class="acts"><button class="btn ghost copy" type="button" data-rev="312878834">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
-          <span class="ar">نسخ معرّف Bybit</span><span class="en">Copy Bybit UID</span></button></div>
+      <div class="card pay" style="--b:#e60000;--b2:#9e0000">
+        <div class="pay-head"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e60000"/><path fill="#fff" d="M12.6 5.2c-3.9.2-6.8 3.2-6.8 7 0 3.6 2.6 6.6 6.2 6.6 3.4 0 5.9-2.6 5.9-5.8 0-2.9-2.1-4.5-4.3-5-.2-1.2.3-2.2 1.2-2.6-.7-.2-1.4-.2-2.2-.2z"/><circle cx="12.1" cy="12.9" r="2.3" fill="#e60000"/></svg></span>
+          <h3><span class="ar">فودافون كاش</span><span class="en">Vodafone Cash</span><small class="ar">من داخل مصر</small><small class="en">From Egypt</small></h3></div>
+        <div class="pay-body">
+          <p class="ar">يفتح تطبيق «أنا فودافون» على التحويل مباشرة. ومن الكمبيوتر امسح الرمز بهاتفك.</p>
+          <p class="en">Opens the Ana Vodafone app straight to the transfer. On a computer, scan the code with your phone.</p>
+          <div class="acts">
+            <a class="btn primary" href="https://vf.eg/vfcash?id=mt&amp;qrId=CfrPyw" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <span class="ar">حوّل بفودافون كاش</span><span class="en">Send with Vodafone Cash</span></a>
+            <button class="btn ghost" type="button" id="qr-btn" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+              <span class="ar">رمز QR</span><span class="en">QR code</span></button>
+          </div>
+          <img class="qr" id="qr-img" src="vfcash-qr.webp" alt="رمز تحويل فودافون كاش" width="400" height="420" hidden>
+        </div>
+      </div>
+      <div class="card pay" style="--b:#f7a600;--b2:#b77700">
+        <div class="pay-head"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#17181e"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="8.2" fill="#fff" letter-spacing="-.3">BYB<tspan fill="#f7a600">I</tspan>T</text></svg></span>
+          <h3><span class="ar">Bybit</span><span class="en">Bybit</span><small class="ar">بلا رسوم عبر Bybit Pay</small><small class="en">Fee-free via Bybit Pay</small></h3></div>
+        <div class="pay-body">
+          <p class="ar">تحويل فوري: انسخ المعرّف (UID) والصقه في التحويل.</p>
+          <p class="en">Instant: copy the UID and paste it in the transfer.</p>
+          <div class="acts"><button class="btn primary copy" type="button" data-rev="312878834">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+            <span class="ar">نسخ معرّف Bybit</span><span class="en">Copy Bybit UID</span></button></div>
+        </div>
       </div>
     </div>
     <div class="safe">
@@ -682,8 +707,8 @@
   <section id="support">
     <div class="cta">
       <h2 class="ar">جرّبه الآن، مجانًا</h2><h2 class="en">Try it now, for free</h2>
-      <p class="ar">يعمل عليه شخص واحد. ملاحظتك تساعد، و<a href="#donate">دعمك</a> يُبقيه مستمرًا.</p>
-      <p class="en">Made by one person. Your feedback helps and <a href="#donate">your support</a> keeps it going.</p>
+      <p class="ar">رأيك في دقيقتين يحدد ما يتحسّن في الإصدار القادم.</p>
+      <p class="en">Two minutes of feedback decide what improves in the next version.</p>
       <div class="dl">
         <a class="btn primary dl-setup" href="https://github.com/abood202/screen-translator/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -795,6 +820,6 @@
     .catch(function () {});
 })();
 </script>
-<script src="demo.js?v=4"></script>
+<script src="demo.js?v=5"></script>
 </body>
 </html>
